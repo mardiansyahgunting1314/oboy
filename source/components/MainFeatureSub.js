@@ -1,6 +1,5 @@
-import React from 'react'
-import { Image, Text, View, StyleSheet, } from 'react-native'
-import iconFood from '../assets/icon/food.jpg'
+import React, { Component } from 'react'
+import { Image, Text, View, StyleSheet } from 'react-native'
 
 const styles = StyleSheet.create({
     mainFeatureImage: {
@@ -15,16 +14,7 @@ const styles = StyleSheet.create({
 })
 
 
-// const MainFeatureSub = (props) => {
-//     return (
-//         <View style={{ width: '25%', alignItems: 'center' }}>
-//             <Image style={styles.mainFeatureImage} source={props.image} />
-//             <Text style={styles.textMainFeature}>{props.title}</Text>
-//         </View>
-//     )
-// }
-
-class MainFeatureSub extends React.Component {
+class MainFeatureSub extends Component {
     render() {
         return (
             <View style={{ width: '25%', alignItems: 'center' }}>

@@ -1,5 +1,5 @@
-import React, { components } from 'react'
-import { View, Text, StyleSheet, Dimension, Image } from 'react-native'
+import React, { Component } from 'react'
+import { View, StyleSheet, Dimensions, Image } from 'react-native'
 
 
 const { width } = Dimensions.get('window')
@@ -22,12 +22,14 @@ const styles = StyleSheet.create({
     }
 })
 
-const PromoItemSub = (props) => {
-    return (
-        <View style={styles.wrapper}>
-            <Image source={props.image} style={styles.promoImage} />
-        </View>
-    )
+class PromoItemSub extends Component {
+    render() {
+        return (
+            <View style={styles.wrapper}>
+                <Image source={this.props.image} style={styles.promoImage} />
+            </View>
+        )
+    }
 }
 
 export default PromoItemSub

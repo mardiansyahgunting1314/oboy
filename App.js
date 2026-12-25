@@ -3,12 +3,12 @@ import { View, Text, Image, Dimensions, StyleSheet, StatusBar } from 'react-nati
 import imgBanner from './source/assets/images/awan.jpg'
 import OboyComponents from './source/components/OboyComponents'
 import MainFeature from './source/components/MainFeature'
-import PromoItems from './source/components/PromoItemSub'
+// import PromoItems from './source/components/PromoItems'
 
 
 
 
-const { heigh, width } = Dimensions.get('window')
+const { width } = Dimensions.get('window')
 const styles = StyleSheet.create({
   imageBanner: {
     height: 140, width: width
@@ -65,7 +65,7 @@ class Home extends Component {
           <OboyComponents />
 
         </View>
-        <View style={{ marginHorizontalL: 18 }}>
+        <View style={{ marginHorizontal: 18 }}>
           <MainFeature />
         </View>
         <View style={styles.dividers}></View>
