@@ -1,8 +1,8 @@
-import React, {useEffect, useReducer, useState} from 'react';
-import {BackHandler, StatusBar, StyleSheet, View} from 'react-native';
+import React, {useEffect, useReducer, useRef, useState} from 'react';
+import {Alert, BackHandler, StatusBar, StyleSheet, View} from 'react-native';
 import BottomNav from './source/components/BottomNav';
 import TripBar from './source/components/TripBar';
-import {LanguageProvider} from './source/i18n/LanguageContext';
+import {LanguageProvider, useLanguage} from './source/i18n/LanguageContext';
 import BookingScreen from './source/screens/BookingScreen';
 import HomeScreen from './source/screens/HomeScreen';
 import IntroScreen from './source/screens/IntroScreen';
@@ -13,10 +13,16 @@ import {
   PaymentScreen,
 } from './source/screens/TabScreens';
 import TripScreen from './source/screens/TripScreen';
-import {initialState, PHASES, tripReducer} from './source/state/tripReducer';
+import {
+  canCancel,
+  initialState,
+  PHASES,
+  tripReducer,
+} from './source/state/tripReducer';
 import {useIntro} from './source/state/useIntro';
 
 const Main = () => {
+  const {t} = useLanguage();
   const [state, dispatch] = useReducer(tripReducer, initialState);
   const intro = useIntro();
   const [tab, setTab] = useState('home');
@@ -52,6 +58,19 @@ const Main = () => {
     return () => subscription.remove();
   }, [page, tab]);
 
+  // The ride can start while the confirmation is open, so check the trip as it
+  // is now, not as it was when the dialog appeared.
+  const latestTrip = useRef(activeTrip);
+  latestTrip.current = activeTrip;
+  const cancelTrip = () => {
+    if (latestTrip.current && canCancel(latestTrip.current)) {
+      dispatch({type: 'CANCEL'});
+      setPage(null);
+    } else {
+      Alert.alert(t('cancelTooLate'), t('cancelTooLateBody'));
+    }
+  };
+
   const openTrip = () => setPage('trip');
   const startBooking = serviceId =>
     setPage(activeTrip ? 'trip' : {booking: serviceId});
@@ -62,10 +81,7 @@ const Main = () => {
         <TripScreen
           trip={activeTrip}
           onBack={() => setPage(null)}
-          onCancel={() => {
-            dispatch({type: 'CANCEL'});
-            setPage(null);
-          }}
+          onCancel={cancelTrip}
           onClose={rating => {
             dispatch({type: 'CLOSE_TRIP', rating});
             setPage(null);

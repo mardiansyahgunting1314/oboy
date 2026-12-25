@@ -102,7 +102,7 @@ const TileMap = ({
 
   let vehicle = null;
   if (status === 'pickup') {
-    vehicle = between({x: start.x - 70, y: start.y - 50}, start, progress);
+    vehicle = between({x: start.x - 70, y: start.y + 50}, start, progress);
   } else if (status === 'arrived') {
     vehicle = start;
   } else if (status === 'riding') {

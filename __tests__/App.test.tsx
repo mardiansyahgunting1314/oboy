@@ -108,7 +108,7 @@ it('blocks a balance payment above the balance but allows cash', () => {
   const order = () =>
     app.root.findAll(node => /^Pesan · /.test(node.props.title ?? ''))[0];
   expect(order().props.disabled).toBe(true);
-  press('Tunai');
+  press('Pakai Tunai');
   expect(order().props.disabled).toBe(false);
 });
 
@@ -198,4 +198,16 @@ it('switches language at once, remembers it and keeps the trip running', async (
   act(() => app.unmount());
   await launch();
   expect(text()).toContain('Where to?');
+});
+
+it('says so when the ride starts before the cancellation is confirmed', () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  chooseRoute('Monas');
+  press('Pesan · IDR 8.000');
+  press('Batalkan pesanan');
+  const confirm = alert.mock.calls[0][2]![1].onPress!;
+  wait(15);
+  act(() => confirm());
+  expect(alert.mock.calls[1][0]).toBe('Perjalanan sudah dimulai');
+  expect(text()).toContain('Dalam perjalanan');
 });

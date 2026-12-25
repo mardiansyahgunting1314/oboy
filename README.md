@@ -4,6 +4,11 @@ Aplikasi demo pemesanan ojek dan mobil untuk Android, dibuat dengan React Native
 
 > **Hanya simulasi.** Pesanan, driver, pergerakan kendaraan, dan saldo tidak sungguhan. Tidak ada driver yang datang dan tidak ada uang yang ditarik.
 
+<p>
+  <img src="docs/ponsel.png" alt="Memilih kendaraan di ponsel" height="420">
+  <img src="docs/tablet.png" alt="Perjalanan di tablet lanskap, dalam bahasa Inggris" height="420">
+</p>
+
 ## Fitur
 
 - Pesan Bike atau Car di 10 lokasi di Jakarta, dengan tarif dan diskon otomatis

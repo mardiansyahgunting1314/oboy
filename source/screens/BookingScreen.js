@@ -108,6 +108,14 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
             })}
       </Text>
       <DemoNote style={styles.demo}>{t('bookingDemo')}</DemoNote>
+      {insufficient && (
+        <Tap
+          accessibilityLabel={t('useCash')}
+          onPress={() => setPayment('cash')}
+          style={styles.useCash}>
+          <Text style={styles.useCashText}>{t('useCash')}</Text>
+        </Tap>
+      )}
       <Button
         title={t('order', {amount: formatIDR(quote.total)})}
         disabled={insufficient}
@@ -296,6 +304,15 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   demo: {marginBottom: 10},
+  useCash: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.primary,
+  },
+  useCashText: {fontSize: 16, fontWeight: 'bold', color: colors.primary},
   summary: {color: colors.muted, marginBottom: 10},
   error: {color: colors.danger, marginBottom: 10},
 });
