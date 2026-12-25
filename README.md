@@ -1,76 +1,84 @@
 # oboy
 
-oboy is a React Native home screen layout for a multi-service app. It is a static interface: all content is hardcoded, there is no backend, and the icons do not respond to taps.
+oboy is an online motorcycle taxi (ojek online) app for Android, built with React Native. Passengers pick a route, see the fare up front, order a driver and follow the trip until they arrive.
+
+**This is a simulation.** There is no server: drivers, trips and the Oboy balance are generated inside the app, no real driver is dispatched and no real money is charged. The interface is in Indonesian.
+
+## Download
+
+Get the APK from the [latest release](https://github.com/mardiansyahgunting1314/oboy/releases/latest). It needs Android 5.0 or later.
 
 ## Features
 
-The home screen renders:
+- **Three services:** OboyBike, OboyCar and OboySend (parcel delivery)
+- **Route and fare:** choose from 12 landmarks in and around Jakarta, with distance, travel time and price per service
+- **Live trip:** finding a driver, driver on the way, driver arrived, on the trip, arrived, with a moving marker on a schematic map
+- **Free cancellation** until the ride starts
+- **Payment:** Oboy balance or cash
+- **Automatic promos:** the best discount is applied to the order
+- **Wallet:** top up, transaction history, and points that can be exchanged for balance
+- **History, messages and driver ratings**
+- Data is saved on the phone, and a running trip continues correctly after the app is closed
 
-- A banner image with the greeting "Selamat Pagi !!!"
-- A balance card showing "Oboy Balance" with a fixed value of IDR 50.000
-- Pay, Top Up and Rewards icons inside the card
-- A grid of eight service icons: Food, Bike, Car, Delivery, Subcription, Doctor, Pulsa/Token and More
-- A divider below the grid
-
-A promo section exists in `source/components` but is commented out in `App.js`.
+Food, Doctor, Pulsa and Langganan are shown as "Segera" (coming soon) and cannot be ordered yet.
 
 ## Tech stack
 
-- React Native 0.72.4
-- React 18.2.0
-- JavaScript for the app code
-
-## Requirements
-
-- Node.js 16 or later
-- A React Native development environment for Android or iOS. Follow the [environment setup guide](https://reactnative.dev/docs/environment-setup).
+- React Native 0.72.4 and React 18.2.0, with the Hermes engine
+- AsyncStorage for local data
+- Jest for tests
 
 ## Getting started
 
-1. Clone the repository and install dependencies:
+You need Node.js 16 or later, JDK 17 and the Android SDK. See the [React Native environment setup guide](https://reactnative.dev/docs/environment-setup).
 
-   ```bash
-   git clone https://github.com/mardiansyahgunting1314/oboy.git
-   cd oboy
-   npm install
-   ```
+```bash
+git clone https://github.com/mardiansyahgunting1314/oboy.git
+cd oboy
+npm install
+npm start
+```
 
-2. For iOS only, install the CocoaPods dependencies:
+In a second terminal:
 
-   ```bash
-   bundle install
-   cd ios && bundle exec pod install && cd ..
-   ```
+```bash
+npm run android
+```
 
-3. Start Metro:
+The `ios` folder is included, but the iOS app has not been built or tested for this version.
 
-   ```bash
-   npm start
-   ```
+### Run the tests
 
-4. In a second terminal, run the app:
+```bash
+npm test
+npm run lint
+```
 
-   ```bash
-   npm run android
-   # or
-   npm run ios
-   ```
+### Build an APK
+
+```bash
+cd android
+./gradlew assembleRelease
+```
+
+The file is written to `android/app/build/outputs/apk/release/app-release.apk`. It is signed with the debug key in this repository, which is fine for testing. Use your own private key before publishing to a store.
 
 ## Project structure
 
 ```
-App.js                    # Home screen
-index.js                  # App registration
+App.js                  # Creates the store and starts the app
 source/
-├── assets/
-│   ├── icon/             # Service and navigation icons
-│   └── images/           # Banner images
-└── components/
-    ├── OboyComponents.js # Pay, Top Up, Rewards
-    ├── MainFeature.js    # Service grid
-    ├── MainFeatureSub.js # Single grid item
-    ├── PromoItems.js     # Promo list (not shown)
-    └── PromoItemSub.js   # Promo card (not shown)
-android/                  # Android project
-ios/                      # iOS project
+├── OboyApp.js          # Root component and navigation
+├── domain/             # Business rules, no UI
+│   ├── RideService.js  # Base class; BikeService, CarService, SendService
+│   ├── Trip.js         # Trip phases over time
+│   ├── Quote.js        # Fare, discount and travel time
+│   ├── Promo.js        # Promo rules
+│   ├── Wallet.js       # Balance, points and transactions
+│   └── Place.js        # Location and distance
+├── data/               # OboyStore (app state), places, drivers
+├── screens/            # One class per screen
+├── components/         # Reusable interface parts
+└── assets/             # Icons and images
+__tests__/              # Unit tests and app flow tests
 ```
