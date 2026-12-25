@@ -1,40 +1,46 @@
-import React from 'react'
-import { Image, Text, View, StyleSheet, } from 'react-native'
-import iconFood from '../assets/icon/food.jpg'
+import React from 'react';
+import {StyleSheet, Text} from 'react-native';
+import {colors} from '../theme';
+import IconBadge from './IconBadge';
+import Tap from './Tap';
+
+const MainFeatureSub = ({icon, title, available, onPress}) => (
+  <Tap
+    accessibilityLabel={available ? title : `${title}, segera hadir`}
+    onPress={onPress}
+    style={styles.wrapper}>
+    <IconBadge
+      icon={icon}
+      size={54}
+      tint={available ? colors.primarySoft : colors.background}
+      style={!available && styles.dimmed}
+    />
+    <Text
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      style={[styles.title, available && styles.available]}>
+      {title}
+    </Text>
+    {!available && (
+      <Text numberOfLines={1} adjustsFontSizeToFit style={styles.soon}>
+        Segera
+      </Text>
+    )}
+  </Tap>
+);
 
 const styles = StyleSheet.create({
-    mainFeatureImage: {
-        height: 55,
-        width: 55,
-        marginTop: 15
-    },
-    textMainFeature: {
-        textAlign: 'center',
-        marginTop: 4
-    }
-})
+  wrapper: {width: '25%', alignItems: 'center', paddingVertical: 8},
+  dimmed: {opacity: 0.45},
+  title: {
+    textAlign: 'center',
+    marginTop: 6,
+    paddingHorizontal: 2,
+    fontSize: 13,
+    color: colors.muted,
+  },
+  available: {color: colors.text, fontWeight: 'bold'},
+  soon: {fontSize: 12, color: colors.muted},
+});
 
-
-// const MainFeatureSub = (props) => {
-//     return (
-//         <View style={{ width: '25%', alignItems: 'center' }}>
-//             <Image style={styles.mainFeatureImage} source={props.image} />
-//             <Text style={styles.textMainFeature}>{props.title}</Text>
-//         </View>
-//     )
-// }
-
-class MainFeatureSub extends React.Component {
-    render() {
-        return (
-            <View style={{ width: '25%', alignItems: 'center' }}>
-                <Image style={styles.mainFeatureImage} source={this.props.image} />
-                <Text style={styles.textMainFeature}>{this.props.title}</Text>
-            </View>
-        )
-    }
-
-
-}
-
-export default MainFeatureSub 
+export default MainFeatureSub;

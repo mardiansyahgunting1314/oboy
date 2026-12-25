@@ -2,7 +2,7 @@
 
 buildscript {
     ext {
-        buildToolsVersion = "33.0.0"
+        buildToolsVersion = "34.0.0"
         minSdkVersion = 21
         compileSdkVersion = 33
         targetSdkVersion = 33
@@ -17,5 +17,12 @@ buildscript {
     dependencies {
         classpath("com.android.tools.build:gradle")
         classpath("com.facebook.react:react-native-gradle-plugin")
+    }
+}
+
+// Libraries such as AsyncStorage would otherwise download their own build tools.
+subprojects {
+    plugins.withId("com.android.library") {
+        android.buildToolsVersion = rootProject.ext.buildToolsVersion
     }
 }

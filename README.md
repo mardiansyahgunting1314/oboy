@@ -1,3 +1,18 @@
+# Oboy
+
+Aplikasi ojek (React Native) dalam **mode demo**: pesan Bike atau Car, pilih lokasi, lihat tarif, ikuti perjalanan, lalu beri nilai driver.
+
+- Driver, pergerakan, dan top up hanya simulasi. Belum ada server, GPS, atau pembayaran sungguhan.
+- Tanpa login. Internet hanya dipakai untuk memuat peta © OpenStreetMap contributors; tanpa koneksi, peta ilustrasi yang tampil.
+- Pesanan dan saldo disimpan di memori, jadi kembali ke awal saat aplikasi ditutup.
+- Tarif dan promo diatur di `source/data/services.js`, lokasi di `source/data/places.js`, durasi simulasi di `source/state/tripReducer.js`.
+
+Tes: `npm test`
+
+Open source, lisensi MIT. Lihat [LICENSE](LICENSE).
+
+---
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
@@ -77,4 +92,3 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
-# oboy

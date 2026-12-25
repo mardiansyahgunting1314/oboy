@@ -1,0 +1,73 @@
+// Approximate coordinates, good enough for the simulated fares.
+export const PLACES = [
+  {
+    id: 'gambir',
+    name: 'Stasiun Gambir',
+    area: 'Jakarta Pusat',
+    lat: -6.1767,
+    lng: 106.8306,
+  },
+  {
+    id: 'monas',
+    name: 'Monas',
+    area: 'Jakarta Pusat',
+    lat: -6.1754,
+    lng: 106.8272,
+  },
+  {
+    id: 'gi',
+    name: 'Grand Indonesia',
+    area: 'Jakarta Pusat',
+    lat: -6.1951,
+    lng: 106.821,
+  },
+  {
+    id: 'gbk',
+    name: 'Gelora Bung Karno',
+    area: 'Jakarta Pusat',
+    lat: -6.2186,
+    lng: 106.8018,
+  },
+  {
+    id: 'blokm',
+    name: 'Blok M',
+    area: 'Jakarta Selatan',
+    lat: -6.2443,
+    lng: 106.798,
+  },
+  {
+    id: 'kuningan',
+    name: 'Kuningan City',
+    area: 'Jakarta Selatan',
+    lat: -6.2246,
+    lng: 106.8296,
+  },
+  {
+    id: 'manggarai',
+    name: 'Stasiun Manggarai',
+    area: 'Jakarta Selatan',
+    lat: -6.2099,
+    lng: 106.8502,
+  },
+  {
+    id: 'kotatua',
+    name: 'Kota Tua',
+    area: 'Jakarta Barat',
+    lat: -6.1352,
+    lng: 106.8133,
+  },
+  {
+    id: 'ancol',
+    name: 'Ancol',
+    area: 'Jakarta Utara',
+    lat: -6.1223,
+    lng: 106.8331,
+  },
+  {
+    id: 'tmii',
+    name: 'Taman Mini Indonesia Indah',
+    area: 'Jakarta Timur',
+    lat: -6.3024,
+    lng: 106.8952,
+  },
+];

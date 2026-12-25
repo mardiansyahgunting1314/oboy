@@ -1,34 +1,40 @@
-import React from 'react'
-import { Image, Text, View, StyleSheet, } from 'react-native'
-import iconFood from '../assets/icon/food.jpg'
-import MainFeatureSub from './MainFeatureSub'
+import React from 'react';
+import {StyleSheet, View} from 'react-native';
+import MainFeatureSub from './MainFeatureSub';
+
+// Available services come first; the others are dimmed.
+const FEATURES = [
+  {title: 'Bike', icon: '🛵', service: 'bike'},
+  {title: 'Car', icon: '🚗', service: 'car'},
+  {title: 'Food', icon: '🍜'},
+  {title: 'Delivery', icon: '📦'},
+  {title: 'Subscription', icon: '🎟️'},
+  {title: 'Doctor', icon: '🩺'},
+  {title: 'Pulsa/Token', icon: '⚡'},
+  {title: 'More', icon: '➕'},
+];
+
+const MainFeature = ({onBook, onUnavailable}) => (
+  <View style={styles.wrapperMainFeature}>
+    {FEATURES.map(({title, icon, service}) => (
+      <MainFeatureSub
+        key={title}
+        icon={icon}
+        title={title}
+        available={Boolean(service)}
+        onPress={() => (service ? onBook(service) : onUnavailable(title))}
+      />
+    ))}
+  </View>
+);
 
 const styles = StyleSheet.create({
-    wrapperMainFeature: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginTop: 15,
-        flexWrap: 'wrap',
-        width: '100%'
+  wrapperMainFeature: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginTop: 8,
+    width: '100%',
+  },
+});
 
-    }
-})
-
-
-const MainFeature = () => {
-    return (
-        <View style={styles.wrapperMainFeature}>
-            <MainFeatureSub image={require('../assets/icon/food.jpg')} title="Food" />
-            <MainFeatureSub image={require('../assets/icon/bike.jpg')} title="Bike" />
-            <MainFeatureSub image={require('../assets/icon/car.jpg')} title="Car" />
-            <MainFeatureSub image={require('../assets/icon/send.jpg')} title="Delivery" />
-            <MainFeatureSub image={require('../assets/icon/subscribe.jpg')} title="Subcription" />
-            <MainFeatureSub image={require('../assets/icon/doctor.jpg')} title="Doctor" />
-            <MainFeatureSub image={require('../assets/icon/pulsa.jpg')} title="Pulsa/Token" />
-            <MainFeatureSub image={require('../assets/icon/more.jpg')} title="More" />
-        </View>
-
-    )
-}
-
-export default MainFeature 
+export default MainFeature;
