@@ -72,14 +72,15 @@ android {
     ndkVersion rootProject.ext.ndkVersion
 
     compileSdkVersion rootProject.ext.compileSdkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
 
     namespace "com.oboy"
     defaultConfig {
         applicationId "com.oboy"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "0.1.0"
     }
     signingConfigs {
         debug {
@@ -88,15 +89,21 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // The key stays outside the repo: debug.keystore above is the public
+        // React Native template key. Override with OBOY_* Gradle properties.
+        release {
+            storeFile file(findProperty('OBOY_STORE_FILE') ?: "${System.getProperty('user.home')}/.android/debug.keystore")
+            storePassword findProperty('OBOY_STORE_PASSWORD') ?: 'android'
+            keyAlias findProperty('OBOY_KEY_ALIAS') ?: 'androiddebugkey'
+            keyPassword findProperty('OBOY_KEY_PASSWORD') ?: 'android'
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }

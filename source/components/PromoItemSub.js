@@ -1,35 +1,32 @@
-import React, { Component } from 'react'
-import { View, StyleSheet, Dimensions, Image } from 'react-native'
+import React from 'react';
+import {StyleSheet, Text} from 'react-native';
+import IconBadge from './IconBadge';
+import Tap from './Tap';
+import {colors} from '../theme';
 
+const PromoItemSub = ({icon, title, text, onPress}) => (
+  <Tap onPress={onPress} style={styles.wrapper}>
+    <IconBadge icon={icon} size={64} style={styles.promoImage} />
+    <Text style={styles.title}>{title}</Text>
+    <Text style={styles.text}>{text}</Text>
+  </Tap>
+);
 
-const { width } = Dimensions.get('window')
 const styles = StyleSheet.create({
-    wrapper: {
-        backgroundColor: 'white',
-        elevation: 4,
-        borderRadius: 8,
-        width: width / 2 - 27,
-        marginRight: 18,
-        marginBottom: 18,
-    },
-    promoImage: {
-        height: width / 2 - 27,
-        width: width / 2 - 27,
-        borderTopLeftRadius: 8,
-        borderTopRightRadius: 8
+  wrapper: {
+    flex: 1,
+    backgroundColor: colors.white,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOpacity: 0.12,
+    shadowRadius: 5,
+    shadowOffset: {width: 0, height: 2},
+    borderRadius: 8,
+    padding: 12,
+  },
+  promoImage: {marginBottom: 10},
+  title: {fontSize: 15, fontWeight: 'bold', color: colors.text},
+  text: {fontSize: 13, color: colors.muted, marginTop: 3},
+});
 
-
-    }
-})
-
-class PromoItemSub extends Component {
-    render() {
-        return (
-            <View style={styles.wrapper}>
-                <Image source={this.props.image} style={styles.promoImage} />
-            </View>
-        )
-    }
-}
-
-export default PromoItemSub
+export default PromoItemSub;

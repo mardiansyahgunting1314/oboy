@@ -1,23 +1,29 @@
-import React, { Component } from 'react'
-import { View } from 'react-native'
-import PromoItemSub from './PromoItemSub'
+import React from 'react';
+import {StyleSheet, View} from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
+import {SERVICES} from '../data/services';
+import {formatIDR} from '../utils/format';
+import PromoItemSub from './PromoItemSub';
 
-class PromoItems extends Component {
-    render() {
-        return (
-            <View style={{
-                marginHorizontal: 18, width: '100%',
-                flexWrap: 'wrap', flexDirection: 'row'
-            }}>
-                <PromoItemSub
-                    image={{ uri: "https://www.teakpalace.com/image/cache/catalog/artikel/gambar-makanan-paling-enak-sate-kambing-1000x750h.jpg" }}
-                    text="Sate Ayam"
-                />
+const PromoItems = ({onBook}) => {
+  const {t} = useLanguage();
+  return (
+    <View style={styles.wrapper}>
+      {Object.values(SERVICES).map(({id, title, icon, promo}) => (
+        <PromoItemSub
+          key={id}
+          icon={icon}
+          title={t('promoTitle', {service: title, percent: promo.rate * 100})}
+          text={t('promoBody', {amount: formatIDR(promo.max)})}
+          onPress={() => onBook(id)}
+        />
+      ))}
+    </View>
+  );
+};
 
+const styles = StyleSheet.create({
+  wrapper: {flexDirection: 'row', gap: 18, marginHorizontal: 18},
+});
 
-            </View>
-        )
-    }
-}
-
-export default PromoItems
+export default PromoItems;

@@ -1,0 +1,13 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Dialog buttons -->
+        <item name="colorAccent">@color/ic_launcher_background</item>
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <!-- Dark icons on a white bar need Android 8.1; older versions keep the black bar. -->
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+</resources>

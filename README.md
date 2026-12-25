@@ -1,76 +1,77 @@
-# oboy
+# Oboy
 
-oboy is a React Native home screen layout for a multi-service app. It is a static interface: all content is hardcoded, there is no backend, and the icons do not respond to taps.
+Aplikasi demo pemesanan ojek dan mobil untuk Android, dibuat dengan React Native. Pilih lokasi jemput dan tujuan, lihat tarifnya, ikuti perjalanan di peta, lalu beri nilai driver.
 
-## Features
+> **Hanya simulasi.** Pesanan, driver, pergerakan kendaraan, dan saldo tidak sungguhan. Tidak ada driver yang datang dan tidak ada uang yang ditarik.
 
-The home screen renders:
+<p>
+  <img src="docs/ponsel.png" alt="Memilih kendaraan di ponsel" height="420">
+  <img src="docs/tablet.png" alt="Perjalanan di tablet lanskap, dalam bahasa Inggris" height="420">
+</p>
 
-- A banner image with the greeting "Selamat Pagi !!!"
-- A balance card showing "Oboy Balance" with a fixed value of IDR 50.000
-- Pay, Top Up and Rewards icons inside the card
-- A grid of eight service icons: Food, Bike, Car, Delivery, Subcription, Doctor, Pulsa/Token and More
-- A divider below the grid
+## Fitur
 
-A promo section exists in `source/components` but is commented out in `App.js`.
+- Pesan Bike atau Car di 10 lokasi di Jakarta, dengan tarif dan diskon otomatis
+- Bayar dengan saldo demo atau tunai, dan top up saldo demo
+- Ikuti status perjalanan, batalkan sebelum perjalanan dimulai, dan beri nilai driver
+- Peta OpenStreetMap yang bisa digeser dan diperbesar
+- Riwayat perjalanan dan info pesanan
+- Bahasa Indonesia dan Inggris, bisa diganti di intro atau menu Akun
+- Tata letak untuk ponsel dan tablet, potret dan lanskap
 
-## Tech stack
+Food, Delivery, dan layanan lain di beranda belum tersedia.
 
-- React Native 0.72.4
-- React 18.2.0
-- JavaScript for the app code
+## Internet dan data
 
-## Requirements
+- Tanpa login. Internet hanya dipakai untuk memuat peta; tanpa koneksi, peta ilustrasi yang tampil.
+- Aplikasi tidak meminta izin lokasi. Garis rute di peta adalah garis lurus, bukan rute jalan.
+- Pilihan bahasa disimpan di perangkat. Pesanan dan saldo kembali ke awal saat aplikasi ditutup.
 
-- Node.js 16 or later
-- A React Native development environment for Android or iOS. Follow the [environment setup guide](https://reactnative.dev/docs/environment-setup).
+## Pasang APK
 
-## Getting started
+1. Unduh berkas APK dari halaman [Releases](https://github.com/mardiansyahgunting1314/oboy/releases).
+2. Buka berkasnya di ponsel atau tablet Android 5.0 ke atas.
+3. Izinkan pemasangan dari sumber tersebut bila diminta.
 
-1. Clone the repository and install dependencies:
+## Build sendiri
 
-   ```bash
-   git clone https://github.com/mardiansyahgunting1314/oboy.git
-   cd oboy
-   npm install
-   ```
+Perlu Node.js 16+, JDK 17, dan Android SDK (platform 33, build-tools 34.0.0).
 
-2. For iOS only, install the CocoaPods dependencies:
-
-   ```bash
-   bundle install
-   cd ios && bundle exec pod install && cd ..
-   ```
-
-3. Start Metro:
-
-   ```bash
-   npm start
-   ```
-
-4. In a second terminal, run the app:
-
-   ```bash
-   npm run android
-   # or
-   npm run ios
-   ```
-
-## Project structure
-
+```bash
+npm install
 ```
-App.js                    # Home screen
-index.js                  # App registration
-source/
-├── assets/
-│   ├── icon/             # Service and navigation icons
-│   └── images/           # Banner images
-└── components/
-    ├── OboyComponents.js # Pay, Top Up, Rewards
-    ├── MainFeature.js    # Service grid
-    ├── MainFeatureSub.js # Single grid item
-    ├── PromoItems.js     # Promo list (not shown)
-    └── PromoItemSub.js   # Promo card (not shown)
-android/                  # Android project
-ios/                      # iOS project
+
+Mode pengembangan, dengan emulator atau ponsel tersambung:
+
+```bash
+npm run android
 ```
+
+APK release:
+
+```bash
+cd android && ./gradlew assembleRelease
+```
+
+Hasilnya ada di `android/app/build/outputs/apk/release/`. APK ditandatangani dengan `~/.android/debug.keystore` di komputer Anda. Untuk memakai kunci lain, isi `OBOY_STORE_FILE`, `OBOY_STORE_PASSWORD`, `OBOY_KEY_ALIAS`, dan `OBOY_KEY_PASSWORD` di `~/.gradle/gradle.properties`.
+
+Tes:
+
+```bash
+npm test
+```
+
+## Mengubah isi
+
+| Yang diubah | Berkas |
+|---|---|
+| Tarif, diskon, driver | `source/data/services.js` |
+| Lokasi | `source/data/places.js` |
+| Durasi simulasi | `source/state/tripReducer.js` |
+| Teks dua bahasa | `source/i18n/dictionary.js` |
+
+## Lisensi
+
+Open source dengan [lisensi MIT](LICENSE). Data peta © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+Dibuat oleh [Mardiansyah Gunting](https://github.com/mardiansyahgunting1314).

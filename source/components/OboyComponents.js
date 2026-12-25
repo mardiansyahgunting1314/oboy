@@ -1,43 +1,41 @@
-import React, { Component } from 'react'
-import { Image, Text, View, StyleSheet } from 'react-native'
-import iconPay from '../assets/icon/pay.jpg'
-import iconTopUp from '../assets/icon/topup.jpg'
-import Iconreward from '../assets/icon/reward.jpg'
+import React from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+
+import {useLanguage} from '../i18n/LanguageContext';
+import {colors} from '../theme';
+import IconBadge from './IconBadge';
+import Tap from './Tap';
+const OboyComponents = ({onPayment, onUnavailable}) => {
+  const {t} = useLanguage();
+  const items = [
+    {title: t('pay'), icon: '💸', onPress: () => onUnavailable(t('pay'))},
+    {title: t('topUp'), icon: '➕', onPress: onPayment},
+    {
+      title: t('rewards'),
+      icon: '🎁',
+      onPress: () => onUnavailable(t('rewards')),
+    },
+  ];
+  return (
+    <View style={styles.wrapperPay}>
+      {items.map(({title, icon, onPress}) => (
+        <Tap
+          key={title}
+          accessibilityLabel={title}
+          onPress={onPress}
+          style={styles.item}>
+          <IconBadge icon={icon} size={44} />
+          <Text style={styles.label}>{title}</Text>
+        </Tap>
+      ))}
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
-    wrapperPay: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-    },
-    ovoFeatureImage: {
-        height: 45,
-        width: 45,
-        marginTop: 25,
-        marginHorizontal: 29
-    }
-})
+  wrapperPay: {flexDirection: 'row'},
+  item: {flex: 1, alignItems: 'center', paddingTop: 16},
+  label: {marginTop: 5, color: colors.text},
+});
 
-
-class OboyComponents extends Component {
-    render() {
-        return (
-            <View style={styles.wrapperPay}>
-                <View>
-                    <Image style={styles.ovoFeatureImage} source={iconPay} />
-                    <Text style={{ alignSelf: "center", marginTop: 5 }}>Pay</Text>
-                </View>
-                <View>
-                    <Image style={styles.ovoFeatureImage} source={iconTopUp} />
-                    <Text style={{ alignSelf: "center", marginTop: 5 }}>Top Up</Text>
-                </View>
-                <View>
-                    <Image style={styles.ovoFeatureImage} source={Iconreward} />
-                    <Text style={{ alignSelf: "center", marginTop: 5 }}>Rewards</Text>
-                </View>
-            </View>
-
-        )
-    }
-}
-
-export default OboyComponents 
+export default OboyComponents;
