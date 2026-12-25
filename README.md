@@ -1,77 +1,77 @@
 # Oboy
 
-Aplikasi demo pemesanan ojek dan mobil untuk Android, dibuat dengan React Native. Pilih lokasi jemput dan tujuan, lihat tarifnya, ikuti perjalanan di peta, lalu beri nilai driver.
+A demo ride-hailing app for Android, built with React Native. Choose a pickup point and a destination, see the fare, follow the trip on a map, then rate the driver.
 
-> **Hanya simulasi.** Pesanan, driver, pergerakan kendaraan, dan saldo tidak sungguhan. Tidak ada driver yang datang dan tidak ada uang yang ditarik.
+> **Simulation only.** Orders, drivers, vehicle movement and the balance are not real. No driver will come and no money is charged.
 
 <p>
-  <img src="docs/ponsel.png" alt="Memilih kendaraan di ponsel" height="420">
-  <img src="docs/tablet.png" alt="Perjalanan di tablet lanskap, dalam bahasa Inggris" height="420">
+  <img src="docs/ponsel.png" alt="Choosing a vehicle on a phone" height="420">
+  <img src="docs/tablet.png" alt="A trip on a landscape tablet, in English" height="420">
 </p>
 
-## Fitur
+## Features
 
-- Pesan Bike atau Car di 10 lokasi di Jakarta, dengan tarif dan diskon otomatis
-- Bayar dengan saldo demo atau tunai, dan top up saldo demo
-- Ikuti status perjalanan, batalkan sebelum perjalanan dimulai, dan beri nilai driver
-- Peta OpenStreetMap yang bisa digeser dan diperbesar
-- Riwayat perjalanan dan info pesanan
-- Bahasa Indonesia dan Inggris, bisa diganti di intro atau menu Akun
-- Tata letak untuk ponsel dan tablet, potret dan lanskap
+- Order a Bike or Car between 10 places in Jakarta, with automatic fares and discounts
+- Pay with the demo balance or cash, and top up the demo balance
+- Follow the trip status, cancel before the trip starts, and rate the driver
+- OpenStreetMap map that can be panned and zoomed
+- Trip history and order details
+- Indonesian and English, switchable in the intro or the Account menu
+- Layouts for phones and tablets, portrait and landscape
 
-Food, Delivery, dan layanan lain di beranda belum tersedia.
+Food, Delivery and the other services on the home screen are not available yet.
 
-## Internet dan data
+## Internet and data
 
-- Tanpa login. Internet hanya dipakai untuk memuat peta; tanpa koneksi, peta ilustrasi yang tampil.
-- Aplikasi tidak meminta izin lokasi. Garis rute di peta adalah garis lurus, bukan rute jalan.
-- Pilihan bahasa disimpan di perangkat. Pesanan dan saldo kembali ke awal saat aplikasi ditutup.
+- No login. The internet is only used to load the map; without a connection, an illustrated map is shown.
+- The app does not ask for location permission. The route on the map is a straight line, not a road route.
+- The language choice is stored on the device. Orders and the balance reset when the app is closed.
 
-## Pasang APK
+## Install the APK
 
-1. Unduh berkas APK dari halaman [Releases](https://github.com/mardiansyahgunting1314/oboy/releases).
-2. Buka berkasnya di ponsel atau tablet Android 5.0 ke atas.
-3. Izinkan pemasangan dari sumber tersebut bila diminta.
+1. Download the APK from the [Releases](https://github.com/mardiansyahgunting1314/oboy/releases) page.
+2. Open the file on a phone or tablet with Android 5.0 or later.
+3. Allow installs from that source if asked.
 
-## Build sendiri
+## Build it yourself
 
-Perlu Node.js 16+, JDK 17, dan Android SDK (platform 33, build-tools 34.0.0).
+Requires Node.js 16+, JDK 17 and the Android SDK (platform 33, build-tools 34.0.0).
 
 ```bash
 npm install
 ```
 
-Mode pengembangan, dengan emulator atau ponsel tersambung:
+Development mode, with an emulator or phone connected:
 
 ```bash
 npm run android
 ```
 
-APK release:
+Release APK:
 
 ```bash
 cd android && ./gradlew assembleRelease
 ```
 
-Hasilnya ada di `android/app/build/outputs/apk/release/`. APK ditandatangani dengan `~/.android/debug.keystore` di komputer Anda. Untuk memakai kunci lain, isi `OBOY_STORE_FILE`, `OBOY_STORE_PASSWORD`, `OBOY_KEY_ALIAS`, dan `OBOY_KEY_PASSWORD` di `~/.gradle/gradle.properties`.
+The output is in `android/app/build/outputs/apk/release/`. The APK is signed with `~/.android/debug.keystore` on your computer. To use another key, set `OBOY_STORE_FILE`, `OBOY_STORE_PASSWORD`, `OBOY_KEY_ALIAS` and `OBOY_KEY_PASSWORD` in `~/.gradle/gradle.properties`.
 
-Tes:
+Tests:
 
 ```bash
 npm test
 ```
 
-## Mengubah isi
+## Changing the content
 
-| Yang diubah | Berkas |
+| What to change | File |
 |---|---|
-| Tarif, diskon, driver | `source/data/services.js` |
-| Lokasi | `source/data/places.js` |
-| Durasi simulasi | `source/state/tripReducer.js` |
-| Teks dua bahasa | `source/i18n/dictionary.js` |
+| Fares, discounts, drivers | `source/data/services.js` |
+| Places | `source/data/places.js` |
+| Simulation timing | `source/state/tripReducer.js` |
+| Text in both languages | `source/i18n/dictionary.js` |
 
-## Lisensi
+## License
 
-Open source dengan [lisensi MIT](LICENSE). Data peta © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+Open source under the [MIT License](LICENSE). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
-Dibuat oleh [Mardiansyah Gunting](https://github.com/mardiansyahgunting1314).
+Created by [Mardiansyah Gunting](https://github.com/mardiansyahgunting1314).
