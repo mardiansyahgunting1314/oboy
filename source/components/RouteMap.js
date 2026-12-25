@@ -1,5 +1,6 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
 import IconBadge from './IconBadge';
 import {SERVICES} from '../data/services';
 import {colors} from '../theme';
@@ -53,8 +54,9 @@ const RouteMap = ({
   status,
   progress = 0,
   fill,
-  caption = 'Peta ilustrasi',
+  caption,
 }) => {
+  const {t} = useLanguage();
   const {start, end} = projectRoute(from, to);
   let vehicle = null;
   if (status === 'pickup') {
@@ -73,7 +75,7 @@ const RouteMap = ({
     <View
       style={[styles.map, fill && styles.fill]}
       accessible
-      accessibilityLabel={`Peta ilustrasi dari ${from.name} ke ${to.name}`}>
+      accessibilityLabel={t('mapLabel', {from: from.name, to: to.name})}>
       {STREETS.map(at => (
         <React.Fragment key={at}>
           <View style={[styles.streetH, {top: percent(at)}]} />

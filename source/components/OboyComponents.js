@@ -1,17 +1,19 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
+import {useLanguage} from '../i18n/LanguageContext';
 import {colors} from '../theme';
 import IconBadge from './IconBadge';
 import Tap from './Tap';
 const OboyComponents = ({onPayment, onUnavailable}) => {
+  const {t} = useLanguage();
   const items = [
-    {title: 'Pay', icon: '💸', onPress: () => onUnavailable('Pay')},
-    {title: 'Top Up', icon: '➕', onPress: onPayment},
+    {title: t('pay'), icon: '💸', onPress: () => onUnavailable(t('pay'))},
+    {title: t('topUp'), icon: '➕', onPress: onPayment},
     {
-      title: 'Rewards',
+      title: t('rewards'),
       icon: '🎁',
-      onPress: () => onUnavailable('Rewards'),
+      onPress: () => onUnavailable(t('rewards')),
     },
   ];
   return (

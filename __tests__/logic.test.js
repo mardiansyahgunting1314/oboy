@@ -1,4 +1,9 @@
 import {expect, it} from '@jest/globals';
+import {
+  dictionary,
+  languageForLocale,
+  translate,
+} from '../source/i18n/dictionary';
 import {initialState, tripReducer} from '../source/state/tripReducer';
 import {fareForDistance} from '../source/utils/fare';
 import {formatIDR, greeting} from '../source/utils/format';
@@ -52,10 +57,10 @@ it('refuses cancelling once the ride has started', () => {
 it('formats money and greetings', () => {
   expect(formatIDR(1250000)).toBe('IDR 1.250.000');
   expect([5, 12, 16, 22].map(greeting)).toEqual([
-    'Selamat Pagi',
-    'Selamat Siang',
-    'Selamat Sore',
-    'Selamat Malam',
+    'morning',
+    'afternoon',
+    'evening',
+    'night',
   ]);
 });
 
@@ -78,4 +83,22 @@ it('finds the right map tiles and covers the whole view', () => {
   const a = {lat: -6.1767, lng: 106.8306};
   const b = {lat: -6.3024, lng: 106.8952};
   expect(fitZoom(a, b, 360, 230)).toBeLessThan(fitZoom(a, a, 360, 230));
+});
+
+it('has the same keys and placeholders in both languages', () => {
+  const {id, en} = dictionary;
+  const params = text => (text.match(/\{\w+\}/g) || []).sort();
+  expect(Object.keys(en).sort()).toEqual(Object.keys(id).sort());
+  Object.keys(id).forEach(key =>
+    expect(params(en[key])).toEqual(params(id[key])),
+  );
+  expect(translate('en', 'toPlace', {place: 'Monas'})).toBe('To Monas');
+});
+
+it('follows the phone language, with English for everything but Indonesian', () => {
+  expect(
+    ['id_ID', 'in_ID', 'id', 'en_US', 'ms_MY', undefined].map(
+      languageForLocale,
+    ),
+  ).toEqual(['id', 'id', 'id', 'en', 'en', 'en']);
 });

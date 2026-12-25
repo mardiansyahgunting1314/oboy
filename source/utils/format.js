@@ -1,17 +1,19 @@
 export const formatIDR = amount =>
   `IDR ${String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 
-export const formatKm = km => `${km.toFixed(1).replace('.', ',')} km`;
+export const formatDecimal = (value, language) =>
+  value.toFixed(1).replace('.', language === 'id' ? ',' : '.');
 
+// Returns a dictionary key.
 export const greeting = hour => {
   if (hour >= 4 && hour < 11) {
-    return 'Selamat Pagi';
+    return 'morning';
   }
   if (hour >= 11 && hour < 15) {
-    return 'Selamat Siang';
+    return 'afternoon';
   }
   if (hour >= 15 && hour < 18) {
-    return 'Selamat Sore';
+    return 'evening';
   }
-  return 'Selamat Malam';
+  return 'night';
 };

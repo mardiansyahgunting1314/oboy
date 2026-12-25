@@ -1,27 +1,27 @@
 import React, {useState} from 'react';
 import {Alert, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
 import Button from '../components/Button';
 import DemoNote from '../components/DemoNote';
 import ScreenHeader from '../components/ScreenHeader';
 import TripMap from '../components/TripMap';
-import {TRIP_STATUS} from '../data/tripStatus';
 import {canCancel, PHASES} from '../state/tripReducer';
 import Tap from '../components/Tap';
 import {colors} from '../theme';
 import {useScreenLayout} from '../useScreenLayout';
-import {formatIDR} from '../utils/format';
+import {formatDecimal, formatIDR} from '../utils/format';
 
 const TripScreen = ({trip, onBack, onCancel, onClose}) => {
+  const {t, language} = useLanguage();
   const {twoPane} = useScreenLayout();
   const [rating, setRating] = useState(0);
-  const [title, subtitle] = TRIP_STATUS[trip.status];
   const phase = PHASES[trip.status];
   const completed = trip.status === 'completed';
 
   const confirmCancel = () =>
-    Alert.alert('Batalkan pesanan?', 'Pembatalan ini tidak dikenai biaya.', [
-      {text: 'Tidak', style: 'cancel'},
-      {text: 'Ya, batalkan', style: 'destructive', onPress: onCancel},
+    Alert.alert(t('cancelTitle'), t('cancelBody'), [
+      {text: t('no'), style: 'cancel'},
+      {text: t('yesCancel'), style: 'destructive', onPress: onCancel},
     ]);
 
   const map = (
@@ -37,15 +37,15 @@ const TripScreen = ({trip, onBack, onCancel, onClose}) => {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader title="Perjalanan" onBack={onBack} />
+      <ScreenHeader title={t('trip')} onBack={onBack} />
       <View style={twoPane ? styles.columns : styles.flex}>
         <ScrollView style={twoPane ? styles.panel : styles.flex}>
           {!twoPane && map}
           <View style={styles.body}>
             <View accessibilityLiveRegion="polite">
-              <Text style={styles.title}>{title}</Text>
-              <Text style={styles.muted}>{subtitle}</Text>
-              <DemoNote style={styles.demo}>Perjalanan simulasi</DemoNote>
+              <Text style={styles.title}>{t(trip.status)}</Text>
+              <Text style={styles.muted}>{t(`${trip.status}Body`)}</Text>
+              <DemoNote style={styles.demo}>{t('tripDemo')}</DemoNote>
             </View>
             {trip.driver && (
               <View style={styles.driver}>
@@ -54,7 +54,8 @@ const TripScreen = ({trip, onBack, onCancel, onClose}) => {
                 </View>
                 <View style={styles.flex}>
                   <Text style={styles.strong}>
-                    {trip.driver.name} · ★ {trip.driver.rating}
+                    {trip.driver.name} · ★{' '}
+                    {formatDecimal(trip.driver.rating, language)}
                   </Text>
                   <Text style={styles.muted}>{trip.driver.vehicle}</Text>
                 </View>
@@ -62,23 +63,23 @@ const TripScreen = ({trip, onBack, onCancel, onClose}) => {
               </View>
             )}
             <View style={styles.details}>
-              <Text style={styles.muted}>Jemput</Text>
+              <Text style={styles.muted}>{t('pickupShort')}</Text>
               <Text style={styles.strong}>{trip.from.name}</Text>
-              <Text style={[styles.muted, styles.gap]}>Tujuan</Text>
+              <Text style={[styles.muted, styles.gap]}>{t('destination')}</Text>
               <Text style={styles.strong}>{trip.to.name}</Text>
               <Text style={[styles.muted, styles.gap]}>
-                {trip.payment === 'cash' ? 'Tunai' : 'Saldo Oboy'}
+                {trip.payment === 'cash' ? t('cash') : t('balance')}
               </Text>
               <Text style={styles.strong}>{formatIDR(trip.quote.total)}</Text>
             </View>
             {completed && (
               <>
-                <Text style={styles.rateTitle}>Beri nilai driver</Text>
+                <Text style={styles.rateTitle}>{t('rateDriver')}</Text>
                 <View style={styles.stars}>
                   {[1, 2, 3, 4, 5].map(value => (
                     <Tap
                       key={value}
-                      accessibilityLabel={`${value} bintang`}
+                      accessibilityLabel={t('stars', {count: value})}
                       accessibilityState={{selected: value === rating}}
                       onPress={() => setRating(value)}
                       style={styles.star}>
@@ -93,14 +94,14 @@ const TripScreen = ({trip, onBack, onCancel, onClose}) => {
                   ))}
                 </View>
                 <Button
-                  title={rating ? 'Kirim penilaian' : 'Lewati'}
+                  title={rating ? t('sendRating') : t('skip')}
                   onPress={() => onClose(rating)}
                 />
               </>
             )}
             {canCancel(trip) && (
               <Button
-                title="Batalkan pesanan"
+                title={t('cancelOrder')}
                 variant="outline"
                 onPress={confirmCancel}
               />

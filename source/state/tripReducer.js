@@ -15,11 +15,12 @@ export const initialState = {
   balance: 50000,
   activeTrip: null,
   history: [],
+  // title and body are dictionary keys, so old messages follow the language.
   messages: [
     {
       id: 'welcome',
-      title: 'Selamat datang di Oboy',
-      body: 'Pesan Bike atau Car dari halaman beranda.',
+      title: 'welcome',
+      body: 'inboxWelcomeBody',
     },
   ],
   nextId: 1,
@@ -53,8 +54,9 @@ const tick = state => {
   const paid = trip.payment === 'balance' ? trip.quote.total : 0;
   return {
     ...finishTrip(state, next, {
-      title: 'Perjalanan selesai',
-      body: `Anda sudah tiba di ${trip.to.name}.`,
+      title: 'inboxCompleted',
+      body: 'inboxCompletedBody',
+      place: trip.to.name,
     }),
     balance: state.balance - paid,
     activeTrip: next,
@@ -96,8 +98,9 @@ export const tripReducer = (state, action) => {
       const cancelled = {...state.activeTrip, status: 'cancelled'};
       return {
         ...finishTrip(state, cancelled, {
-          title: 'Pesanan dibatalkan',
-          body: `Perjalanan ke ${cancelled.to.name} dibatalkan tanpa biaya.`,
+          title: 'inboxCancelled',
+          body: 'inboxCancelledBody',
+          place: cancelled.to.name,
         }),
         activeTrip: null,
       };

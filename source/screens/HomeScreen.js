@@ -1,5 +1,6 @@
 import React from 'react';
 import {Alert, Image, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
 import imgBanner from '../assets/images/awan.jpg';
 import DemoNote from '../components/DemoNote';
 import MainFeature from '../components/MainFeature';
@@ -9,36 +10,42 @@ import Tap from '../components/Tap';
 import {colors, topInset} from '../theme';
 import {formatIDR, greeting} from '../utils/format';
 
-const showUnavailable = title =>
-  Alert.alert(title, 'Layanan ini belum tersedia. Segera hadir!');
-
-const HomeScreen = ({balance, onBook, onPayment}) => (
-  <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-    <Image style={styles.imageBanner} source={imgBanner} />
-    <Text style={styles.greetingText}>{greeting(new Date().getHours())}!</Text>
-    <View style={styles.body}>
-      <View style={styles.wrapperOboy}>
-        <View style={styles.textOboy}>
-          <Text style={styles.balance}>Saldo Oboy</Text>
-          <Text style={styles.balance}>{formatIDR(balance)}</Text>
+const HomeScreen = ({balance, onBook, onPayment}) => {
+  const {t} = useLanguage();
+  const showUnavailable = title => Alert.alert(title, t('unavailable'));
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <Image style={styles.imageBanner} source={imgBanner} />
+      <Text style={styles.greetingText}>
+        {t(greeting(new Date().getHours()))}!
+      </Text>
+      <View style={styles.body}>
+        <View style={styles.wrapperOboy}>
+          <View style={styles.textOboy}>
+            <Text style={styles.balance}>{t('balance')}</Text>
+            <Text style={styles.balance}>{formatIDR(balance)}</Text>
+          </View>
+          <DemoNote style={styles.demo}>{t('balanceDemo')}</DemoNote>
+          <View style={styles.garisDiOboy} />
+          <OboyComponents
+            onPayment={onPayment}
+            onUnavailable={showUnavailable}
+          />
         </View>
-        <DemoNote style={styles.demo}>Saldo demo, hanya simulasi</DemoNote>
-        <View style={styles.garisDiOboy} />
-        <OboyComponents onPayment={onPayment} onUnavailable={showUnavailable} />
+        <Tap onPress={() => onBook('bike')} style={styles.search}>
+          <Text style={styles.searchTitle}>{t('whereTo')}</Text>
+          <Text style={styles.searchBody}>{t('whereToBody')}</Text>
+        </Tap>
+        <View style={styles.features}>
+          <MainFeature onBook={onBook} onUnavailable={showUnavailable} />
+        </View>
+        <View style={styles.dividers} />
+        <Text style={styles.sectionTitle}>{t('promos')}</Text>
+        <PromoItems onBook={onBook} />
       </View>
-      <Tap onPress={() => onBook('bike')} style={styles.search}>
-        <Text style={styles.searchTitle}>Mau ke mana?</Text>
-        <Text style={styles.searchBody}>Pilih tujuan dan lihat tarifnya</Text>
-      </Tap>
-      <View style={styles.features}>
-        <MainFeature onBook={onBook} onUnavailable={showUnavailable} />
-      </View>
-      <View style={styles.dividers} />
-      <Text style={styles.sectionTitle}>Promo untuk Anda</Text>
-      <PromoItems onBook={onBook} />
-    </View>
-  </ScrollView>
-);
+    </ScrollView>
+  );
+};
 
 const styles = StyleSheet.create({
   screen: {flex: 1, backgroundColor: colors.white},

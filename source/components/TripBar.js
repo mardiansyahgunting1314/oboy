@@ -1,22 +1,25 @@
 import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
 import {SERVICES} from '../data/services';
-import {TRIP_STATUS} from '../data/tripStatus';
 import {colors} from '../theme';
 import IconBadge from './IconBadge';
 import Tap from './Tap';
 
 // Keeps the running trip visible on every tab.
-const TripBar = ({trip, onPress}) => (
-  <Tap onPress={onPress} style={styles.bar}>
-    <IconBadge icon={SERVICES[trip.serviceId].icon} size={40} />
-    <View style={styles.text}>
-      <Text style={styles.title}>{TRIP_STATUS[trip.status][0]}</Text>
-      <Text style={styles.body}>Ke {trip.to.name}</Text>
-    </View>
-    <Text style={styles.action}>Lihat</Text>
-  </Tap>
-);
+const TripBar = ({trip, onPress}) => {
+  const {t} = useLanguage();
+  return (
+    <Tap onPress={onPress} style={styles.bar}>
+      <IconBadge icon={SERVICES[trip.serviceId].icon} size={40} />
+      <View style={styles.text}>
+        <Text style={styles.title}>{t(trip.status)}</Text>
+        <Text style={styles.body}>{t('toPlace', {place: trip.to.name})}</Text>
+      </View>
+      <Text style={styles.action}>{t('view')}</Text>
+    </Tap>
+  );
+};
 
 const styles = StyleSheet.create({
   bar: {

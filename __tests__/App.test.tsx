@@ -49,6 +49,10 @@ const launch = async () => {
   await act(async () => {
     app = renderer.create(<App />);
   });
+  // Saved language, then the intro flag, are read one after the other.
+  for (let i = 0; i < 20 && !(app.toJSON() as any)?.children; i++) {
+    await act(async () => {});
+  }
 };
 
 beforeEach(async () => {
@@ -56,6 +60,7 @@ beforeEach(async () => {
   // Jest defaults to a tablet-sized window.
   resize(390, 844);
   await AsyncStorage.clear();
+  await AsyncStorage.setItem('oboy.language', 'id');
   await launch();
   press('Mulai');
 });
@@ -114,6 +119,7 @@ it('shows the intro only on the first launch', async () => {
   expect(text()).toContain('Saldo Oboy');
   act(() => app.unmount());
   await AsyncStorage.clear();
+  await AsyncStorage.setItem('oboy.language', 'id');
   await launch();
   expect(text()).toContain('Selamat datang di Oboy');
   expect(text()).toContain('Open source');
@@ -174,4 +180,22 @@ it('keeps the chosen route and the order button when a phone rotates', () => {
   resize(844, 390);
   press('Pesan · IDR 8.000');
   expect(text()).toContain('Mencari driver');
+});
+
+it('switches language at once, remembers it and keeps the trip running', async () => {
+  chooseRoute('Monas');
+  press('Pesan · IDR 8.000');
+  press('Kembali');
+  press('Akun');
+  press('English');
+  expect(text()).toContain('Made by Mardiansyah Gunting');
+  expect(text()).toContain('Finding a driver');
+  wait(3);
+  expect(text()).toContain('Driver on the way');
+  press('Inbox');
+  expect(text()).toContain('Welcome to Oboy');
+  await act(async () => {});
+  act(() => app.unmount());
+  await launch();
+  expect(text()).toContain('Where to?');
 });

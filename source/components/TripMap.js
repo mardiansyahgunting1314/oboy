@@ -7,6 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
 import IconBadge from './IconBadge';
 import {SERVICES} from '../data/services';
 import Tap from './Tap';
@@ -45,6 +46,7 @@ const TileMap = ({
   onLoad,
   onError,
 }) => {
+  const {t} = useLanguage();
   const {width, height} = size;
   const [zoom, setZoom] = useState(() => fitZoom(from, to, width, height));
   const [offset, setOffset] = useState({x: 0, y: 0});
@@ -93,9 +95,9 @@ const TileMap = ({
   };
   const start = {x: a.x - origin.x, y: a.y - origin.y};
   const end = {x: b.x - origin.x, y: b.y - origin.y};
-  const between = (p, q, t) => ({
-    x: p.x + (q.x - p.x) * t,
-    y: p.y + (q.y - p.y) * t,
+  const between = (p, q, ratio) => ({
+    x: p.x + (q.x - p.x) * ratio,
+    y: p.y + (q.y - p.y) * ratio,
   });
 
   let vehicle = null;
@@ -150,8 +152,8 @@ const TileMap = ({
       </View>
       <View style={styles.zoom}>
         {[
-          ['+', 1, 'Perbesar peta'],
-          ['−', -1, 'Perkecil peta'],
+          ['+', 1, t('zoomIn')],
+          ['−', -1, t('zoomOut')],
         ].map(([sign, step, label]) => (
           <Tap
             key={sign}
@@ -174,6 +176,7 @@ const TileMap = ({
 
 // Real map when tiles load; the drawn RouteMap shows until then and offline.
 const TripMap = props => {
+  const {t} = useLanguage();
   const [size, setSize] = useState(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -187,7 +190,7 @@ const TripMap = props => {
       {!loaded && (
         <RouteMap
           {...props}
-          caption={failed ? 'Peta offline, ini peta ilustrasi' : 'Memuat peta…'}
+          caption={failed ? t('mapOffline') : t('mapLoading')}
         />
       )}
       {size && (

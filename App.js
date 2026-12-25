@@ -2,6 +2,7 @@ import React, {useEffect, useReducer, useState} from 'react';
 import {BackHandler, StatusBar, StyleSheet, View} from 'react-native';
 import BottomNav from './source/components/BottomNav';
 import TripBar from './source/components/TripBar';
+import {LanguageProvider} from './source/i18n/LanguageContext';
 import BookingScreen from './source/screens/BookingScreen';
 import HomeScreen from './source/screens/HomeScreen';
 import IntroScreen from './source/screens/IntroScreen';
@@ -15,7 +16,7 @@ import TripScreen from './source/screens/TripScreen';
 import {initialState, PHASES, tripReducer} from './source/state/tripReducer';
 import {useIntro} from './source/state/useIntro';
 
-const App = () => {
+const Main = () => {
   const [state, dispatch] = useReducer(tripReducer, initialState);
   const intro = useIntro();
   const [tab, setTab] = useState('home');
@@ -152,5 +153,11 @@ const App = () => {
 };
 
 const styles = StyleSheet.create({app: {flex: 1}});
+
+const App = () => (
+  <LanguageProvider>
+    <Main />
+  </LanguageProvider>
+);
 
 export default App;

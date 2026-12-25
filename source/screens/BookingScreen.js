@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {ScrollView, StyleSheet, Text, TextInput, View} from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
 import Button from '../components/Button';
 import DemoNote from '../components/DemoNote';
 import IconBadge from '../components/IconBadge';
@@ -11,19 +12,25 @@ import Tap from '../components/Tap';
 import {colors} from '../theme';
 import {useScreenLayout} from '../useScreenLayout';
 import {quoteTrip} from '../utils/fare';
-import {formatIDR, formatKm} from '../utils/format';
+import {formatIDR, formatDecimal} from '../utils/format';
 
-const LocationField = ({label, place, active, onPress}) => (
-  <Tap
-    accessibilityLabel={`${label}: ${place ? place.name : 'belum dipilih'}`}
-    onPress={onPress}
-    style={[styles.field, active && styles.selected]}>
-    <Text style={styles.muted}>{label}</Text>
-    <Text style={styles.strong}>{place ? place.name : 'Pilih lokasi'}</Text>
-  </Tap>
-);
+const LocationField = ({label, place, active, onPress}) => {
+  const {t} = useLanguage();
+  return (
+    <Tap
+      accessibilityLabel={`${label}: ${place ? place.name : t('notChosen')}`}
+      onPress={onPress}
+      style={[styles.field, active && styles.selected]}>
+      <Text style={styles.muted}>{label}</Text>
+      <Text style={styles.strong}>
+        {place ? place.name : t('chooseLocation')}
+      </Text>
+    </Tap>
+  );
+};
 
 const PlacePicker = ({excludedId, onSelect}) => {
+  const {t} = useLanguage();
   const [query, setQuery] = useState('');
   const needle = query.trim().toLowerCase();
   const places = PLACES.filter(
@@ -34,8 +41,8 @@ const PlacePicker = ({excludedId, onSelect}) => {
   return (
     <View style={styles.section}>
       <TextInput
-        accessibilityLabel="Cari lokasi"
-        placeholder="Cari lokasi"
+        accessibilityLabel={t('searchLocation')}
+        placeholder={t('searchLocation')}
         placeholderTextColor={colors.muted}
         value={query}
         onChangeText={setQuery}
@@ -53,20 +60,19 @@ const PlacePicker = ({excludedId, onSelect}) => {
         </Tap>
       ))}
       {places.length === 0 && (
-        <Text style={styles.empty}>
-          Lokasi tidak ditemukan. Coba kata lain, misalnya Monas.
-        </Text>
+        <Text style={styles.empty}>{t('locationNotFound')}</Text>
       )}
     </View>
   );
 };
 
 const PAYMENTS = [
-  {id: 'balance', title: 'Saldo Oboy'},
-  {id: 'cash', title: 'Tunai'},
+  {id: 'balance', title: 'balance'},
+  {id: 'cash', title: 'cash'},
 ];
 
 const BookingScreen = ({initialService, balance, onBack, onBook}) => {
+  const {t, language} = useLanguage();
   const [locations, setLocations] = useState({from: null, to: null});
   const [editing, setEditing] = useState('from');
   const [serviceId, setServiceId] = useState(initialService);
@@ -95,14 +101,15 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
       </Text>
       <Text style={insufficient ? styles.error : styles.summary}>
         {insufficient
-          ? 'Saldo tidak cukup. Pilih Tunai atau top up dulu.'
-          : `Jarak ${formatKm(quote.km)} · hemat ${formatIDR(quote.discount)}`}
+          ? t('insufficient')
+          : t('summary', {
+              distance: `${formatDecimal(quote.km, language)} km`,
+              amount: formatIDR(quote.discount),
+            })}
       </Text>
-      <DemoNote style={styles.demo}>
-        Simulasi: tidak ada driver sungguhan.
-      </DemoNote>
+      <DemoNote style={styles.demo}>{t('bookingDemo')}</DemoNote>
       <Button
-        title={`Pesan · ${formatIDR(quote.total)}`}
+        title={t('order', {amount: formatIDR(quote.total)})}
         disabled={insufficient}
         onPress={() => onBook({serviceId, from, to, quote, payment})}
       />
@@ -111,7 +118,7 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader title="Pesan perjalanan" onBack={onBack} />
+      <ScreenHeader title={t('bookTrip')} onBack={onBack} />
       <View style={twoPane ? styles.columns : styles.flex}>
         <View style={twoPane ? styles.panel : styles.flex}>
           <ScrollView
@@ -119,13 +126,13 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
             contentContainerStyle={styles.content}>
             <View style={styles.section}>
               <LocationField
-                label="Jemput di"
+                label={t('pickupAt')}
                 place={from}
                 active={editing === 'from'}
                 onPress={() => setEditing('from')}
               />
               <LocationField
-                label="Tujuan"
+                label={t('destination')}
                 place={to}
                 active={editing === 'to'}
                 onPress={() => setEditing('to')}
@@ -142,7 +149,7 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
               <>
                 {!twoPane && map}
                 <View style={styles.section}>
-                  <Text style={styles.heading}>Pilih kendaraan</Text>
+                  <Text style={styles.heading}>{t('chooseVehicle')}</Text>
                   {Object.values(SERVICES).map(service => {
                     const option = quoteTrip(service.id, from, to);
                     const selected = service.id === serviceId;
@@ -164,7 +171,8 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
                         <View style={styles.flex}>
                           <Text style={styles.strong}>{service.title}</Text>
                           <Text style={styles.muted}>
-                            {service.capacity} · {option.minutes} menit
+                            {t(service.capacity)} ·{' '}
+                            {t('minutes', {count: option.minutes})}
                           </Text>
                         </View>
                         <View style={styles.price}>
@@ -178,13 +186,13 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
                       </Tap>
                     );
                   })}
-                  <Text style={styles.heading}>Pembayaran</Text>
+                  <Text style={styles.heading}>{t('payment')}</Text>
                   <View style={styles.payments}>
                     {PAYMENTS.map(({id, title}) => (
                       <Tap
                         key={id}
                         accessibilityRole="radio"
-                        accessibilityLabel={title}
+                        accessibilityLabel={t(title)}
                         accessibilityState={{checked: payment === id}}
                         onPress={() => setPayment(id)}
                         style={[
@@ -192,11 +200,11 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
                           styles.flex,
                           payment === id && styles.selected,
                         ]}>
-                        <Text style={styles.strong}>{title}</Text>
+                        <Text style={styles.strong}>{t(title)}</Text>
                         <Text style={styles.muted}>
                           {id === 'balance'
                             ? formatIDR(balance)
-                            : 'Bayar ke driver'}
+                            : t('payDriver')}
                         </Text>
                       </Tap>
                     ))}
@@ -210,11 +218,7 @@ const BookingScreen = ({initialService, balance, onBack, onBook}) => {
         </View>
         {twoPane && (
           <View style={styles.mapPane}>
-            {map || (
-              <Text style={styles.mapHint}>
-                Pilih lokasi jemput dan tujuan untuk melihat peta.
-              </Text>
-            )}
+            {map || <Text style={styles.mapHint}>{t('mapHint')}</Text>}
           </View>
         )}
       </View>

@@ -1,37 +1,41 @@
 import React from 'react';
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {useLanguage} from '../i18n/LanguageContext';
 import Button from '../components/Button';
 import IconBadge from '../components/IconBadge';
+import LanguagePicker from '../components/LanguagePicker';
 import {colors, topInset} from '../theme';
 
 const POINTS = [
-  ['Tanpa login', 'Internet hanya dipakai untuk memuat peta.'],
-  ['Hanya simulasi', 'Pesanan, driver, dan saldo tidak sungguhan.'],
-  ['Open source', 'Lisensi MIT, kodenya terbuka di GitHub.'],
+  ['introLogin', 'internetNote'],
+  ['introDemo', 'introDemoBody'],
+  ['introOpen', 'introOpenBody'],
 ];
 
-const IntroScreen = ({onDone}) => (
-  <View style={styles.screen}>
-    <ScrollView contentContainerStyle={styles.content}>
-      <IconBadge icon="🛵" size={112} style={styles.image} />
-      <Text accessibilityRole="header" style={styles.title}>
-        Selamat datang di Oboy
-      </Text>
-      <Text style={styles.lead}>
-        Coba rasanya memesan ojek, dalam mode demo.
-      </Text>
-      {POINTS.map(([title, body]) => (
-        <View key={title} style={styles.point}>
-          <Text style={styles.pointTitle}>{title}</Text>
-          <Text style={styles.pointBody}>{body}</Text>
-        </View>
-      ))}
-    </ScrollView>
-    <View style={styles.footer}>
-      <Button title="Mulai" onPress={onDone} />
+const IntroScreen = ({onDone}) => {
+  const {t} = useLanguage();
+  return (
+    <View style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <IconBadge icon="🛵" size={112} style={styles.image} />
+        <Text accessibilityRole="header" style={styles.title}>
+          {t('welcome')}
+        </Text>
+        <Text style={styles.lead}>{t('introLead')}</Text>
+        <LanguagePicker style={styles.language} />
+        {POINTS.map(([title, body]) => (
+          <View key={title} style={styles.point}>
+            <Text style={styles.pointTitle}>{t(title)}</Text>
+            <Text style={styles.pointBody}>{t(body)}</Text>
+          </View>
+        ))}
+      </ScrollView>
+      <View style={styles.footer}>
+        <Button title={t('start')} onPress={onDone} />
+      </View>
     </View>
-  </View>
-);
+  );
+};
 
 const styles = StyleSheet.create({
   screen: {flex: 1, backgroundColor: colors.white},
@@ -58,6 +62,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     marginBottom: 24,
   },
+  language: {marginBottom: 20},
   point: {
     padding: 14,
     borderRadius: 10,
