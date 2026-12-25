@@ -2,7 +2,7 @@ name: Android
 
 on:
   push:
-    branches: [main]
+    branches: [main, apk-build]
   pull_request:
   workflow_dispatch:
 
@@ -46,3 +46,27 @@ jobs:
           name: oboy-apk
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+
+  smoke:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: oboy-apk
+      - name: Start emulator
+        run: |
+          sudo chmod 666 /dev/kvm
+          SDK=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $SDK/sdkmanager --install 'emulator' 'platform-tools' 'system-images;android-33;default;x86_64' > /dev/null
+          echo no | $SDK/avdmanager create avd -n t -d pixel_5 -k 'system-images;android-33;default;x86_64'
+          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emu.log 2>&1 &
+          timeout 300 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - run: python3 .github/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke
+          path: shots
